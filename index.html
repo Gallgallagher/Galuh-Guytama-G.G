@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F5F2EB" />
+  <!-- PWA & iOS Support -->
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icon-180.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Galuh Arsip" />
+
+  <meta name="description" content="Galuh Guytama — Personal Digital Archive. Sebuah arsip digital personal tentang perjalanan, pengalaman kerja, dunia perkuliahan, minat, dan catatan harian." />
+  <title>Galuh Guytama — Personal Digital Archive</title>
+
+  <!-- Typography: Editorial Serif + Readable Sans + Archival Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="shell" id="app-shell">
+    <!-- Minimal Editorial Masthead -->
+    <header class="masthead" role="banner">
+      <button class="masthead-brand" id="go-home-btn" aria-label="Kembali ke beranda">
+        <span class="brand-mark">G.G.</span>
+        <span class="brand-meta">ARSIP PERSONAL</span>
+      </button>
+
+      <div class="masthead-actions">
+        <button class="icon-text-btn" id="theme-toggle-btn" aria-label="Ganti ke mode gelap" aria-pressed="false">
+          <span id="theme-toggle-label">⏾</span>
+        </button>
+        <button class="icon-text-btn" id="open-studio-btn" aria-label="Buka mode kelola arsip">
+          <span>STUDIO</span>
+        </button>
+        <button class="menu-trigger" id="open-index-btn" aria-label="Buka indeks halaman" aria-expanded="false" aria-controls="index-drawer">
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Viewport -->
+    <main class="viewport" id="main-viewport" tabindex="-1">
+      <!-- Views rendered dynamically by javascript.js for clean maintainability -->
+      <div id="view-root" class="view-root" aria-live="polite"></div>
+    </main>
+
+    <!-- Minimal Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Navigasi utama">
+      <button class="nav-item active" data-route="home" aria-current="page">
+        <span class="nav-index">01</span>
+        <span class="nav-label">Beranda</span>
+      </button>
+      <button class="nav-item" data-route="about">
+        <span class="nav-index">02</span>
+        <span class="nav-label">Tentang</span>
+      </button>
+      <button class="nav-item" data-route="archive">
+        <span class="nav-index">03</span>
+        <span class="nav-label">Arsip</span>
+      </button>
+      <button class="nav-item" data-route="hangout">
+        <span class="nav-index">04</span>
+        <span class="nav-label">Jurnal</span>
+      </button>
+      <button class="nav-item" data-route="contact">
+        <span class="nav-index">05</span>
+        <span class="nav-label">Kontak</span>
+      </button>
+    </nav>
+
+    <!-- Fullscreen Editorial Index Drawer -->
+    <div class="index-drawer" id="index-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Indeks Arsip">
+      <div class="drawer-header">
+        <span class="label-mono">INDEKS / EDISI PERSONAL</span>
+        <button class="close-btn" id="close-index-btn" aria-label="Tutup indeks">TUTUP ×</button>
+      </div>
+      <div class="drawer-list" id="drawer-nav-list"></div>
+      <div class="drawer-footer">
+        <p class="drawer-loc">Cinere, Depok — Indonesia</p>
+        <button class="text-action-btn" id="drawer-studio-btn">Masuk Studio / Kelola Arsip →</button>
+      </div>
+    </div>
+
+    <!-- Modal / Sheet Container (Detail View & Add Photo/Entry Forms) -->
+    <div class="sheet-backdrop" id="sheet-backdrop" aria-hidden="true">
+      <div class="sheet" role="dialog" aria-modal="true" id="sheet-panel">
+        <div class="sheet-header">
+          <span class="label-mono" id="sheet-title">DETAIL</span>
+          <button class="close-btn" id="close-sheet-btn" aria-label="Tutup jendela">TUTUP ×</button>
+        </div>
+        <div class="sheet-body" id="sheet-body"></div>
+      </div>
+    </div>
+
+    <!-- Toast Feedback -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="javascript.js"></script>
+</body>
+</html>
